@@ -26,7 +26,9 @@ Generative Adversarial Networks often suffer from instability during training. T
 ```text
 .
 ├── WGAN-GP.ipynb       # Main training and evaluation notebook
-└── data/wikiart/     # Dataset directory
+├── checkpoints/        # Directory for saved model weights (.pth)
+├── output_images/      # Samples generated during training
+└── data/wikiart/     # Dataset directory (not included in repo)
 ```
 
 ## Setup & Installation
@@ -36,11 +38,25 @@ pip install torch torchvision tqdm matplotlib pytorch-ignite
 ```
 
 ## Usage
-Dataset: Download the WikiArt dataset and place it in the data/wikiart directory
-Training: Run the cells in WGAN-GP.ipynb. The notebook includes logic to resume training from the latest checkpoint
-Monitoring: The generator and critic losses are logged every 100 batches, and sample image grids are saved to output_images/
+### 1. Data Preparation
+Download the **WikiArt dataset** and place the images in the following directory structure:
+`data/wikiart/`
+
+### 2. Training
+Open and run the cells within `WGAN-GP.ipynb`. 
+* **Resume Training**: The notebook includes built-in logic to automatically detect and load the latest checkpoint from the `checkpoints/` folder.
+
+### 3. Monitoring
+* **Logging**: Generator and Critic losses are logged to the console every **100 batches**.
+* **Visuals**: Sample image grids of the synthesized art are automatically saved to the `output_images/` directory for real-time inspection.
 
 ## Results
-Training for 50 epochs on a subset of 50,000 WikiArt images yielded:
-Final FID: 0.012589
-Final Inception Score: 2.159406
+
+After training the **WGAN-GP** for **50 epochs** on a subset of 50,000 WikiArt images, the model achieved the following performance metrics:
+
+| Metric | Value |
+| :--- | :--- |
+| **Final FID** | 0.012589 |
+| **Final Inception Score** | 2.159406 |
+
+---
