@@ -1,0 +1,1 @@
+Please take the painting image dataset from: https://www.kaggle.com/datasets/steubk/wikiart
